@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#111111">
+  <title>Büyük Saatli Maarif Takvimi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Playfair+Display:wght@700;900&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="stage">
+    <section class="card" id="card" aria-label="Saatli Maarif Takvimi yaprağı">
+      <div class="card-shadow" id="cardShadow" aria-hidden="true"></div>
+      <div class="flipper" id="flipper">
+
+        <!-- ======================= ÖN YÜZ ======================= -->
+        <div class="face front">
+          <svg class="star-frame" aria-hidden="true" preserveAspectRatio="none"></svg>
+
+          <div class="sheet">
+            <div class="row top3">
+              <div class="cell">
+                <div class="sm" id="hicriYil">— Hicri</div>
+                <div class="md" id="hicriAy">—</div>
+                <div class="lg" id="hicriGun">—</div>
+              </div>
+              <div class="cell mid">
+                <div class="sm">Günün</div>
+                <div class="sm" id="uzamaLabel">uzaması</div>
+                <div class="md" id="uzamaDeger">— dakika</div>
+              </div>
+              <div class="cell">
+                <div class="sm" id="rumiYil">— Rumi</div>
+                <div class="md" id="rumiAy">—</div>
+                <div class="lg" id="rumiGun">—</div>
+              </div>
+            </div>
+
+            <div class="row counters">
+              <span>Yıl: <b id="cYil">—</b></span>
+              <span>Ay: <b id="cAy">—</b></span>
+              <span>Gün: <b id="cGun">—</b></span>
+              <span id="cMevsimWrap">Kasım: <b id="cMevsim">—</b></span>
+            </div>
+
+            <div class="ay-adi" id="ayAdi">—</div>
+
+            <div class="row middle">
+              <div class="side" id="sideLeft">
+                <svg class="clock" viewBox="0 0 100 100" aria-hidden="true"></svg>
+                <div class="city" data-side="left">İstanbul</div>
+                <div class="vakitler"></div>
+              </div>
+
+              <div class="big-number" id="bigGun">—</div>
+
+              <div class="side" id="sideRight">
+                <svg class="clock" viewBox="0 0 100 100" aria-hidden="true"></svg>
+                <div class="city" data-side="right">Ankara</div>
+                <div class="vakitler"></div>
+              </div>
+            </div>
+
+            <div class="row devam" id="devam">Günün devamı: — — Gecenin devamı: —</div>
+
+            <div class="gun-adi" id="gunAdi">—</div>
+
+            <div class="notlar" id="notlar"></div>
+
+            <div class="soz" id="soz">
+              <span class="soz-metin"></span>
+              <span class="soz-kaynak"></span>
+            </div>
+
+            <div class="footer">Büyük Saatli Maarif Takvimi</div>
+          </div>
+
+          <div class="shade" aria-hidden="true"></div>
+        </div>
+
+        <!-- ======================= ARKA YÜZ ======================= -->
+        <div class="face back">
+          <svg class="star-frame" aria-hidden="true" preserveAspectRatio="none"></svg>
+
+          <div class="sheet-back" id="backContent"></div>
+
+          <div class="shade" aria-hidden="true"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="controls">
+      <button class="today-btn" id="todayBtn" type="button" hidden>↺ Bugüne dön</button>
+    </div>
+  </main>
+
+  <!-- Şehir seçim modalı -->
+  <div class="modal-overlay" id="cityModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Şehir seçimi">
+      <h2>Şehir Seçimi</h2>
+      <label>Sol sütun
+        <select id="selLeft"></select>
+      </label>
+      <label>Sağ sütun
+        <select id="selRight"></select>
+      </label>
+      <div class="modal-actions">
+        <button id="cityUseLocation" type="button">📍 Konumumu kullan</button>
+        <button id="cityClose" type="button" class="primary">Tamam</button>
+      </div>
+      <p class="modal-hint">Şehir adına tıklayarak da değiştirebilirsiniz.</p>
+    </div>
+  </div>
+
+  <div class="status" id="status" hidden></div>
+
+  <script src="js/astro.js"></script>
+  <script src="js/praytimes.js"></script>
+  <script src="js/cities.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/back.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
